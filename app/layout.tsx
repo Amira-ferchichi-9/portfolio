@@ -40,12 +40,12 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "Amira Ferchichi: Cloud Security & DevSecOps",
+  title: "Amira Ferchichi: Telecommunications Engineer, Cloud, Cybersecurity, AI",
   description:
     "Amira Ferchichi, telecommunications engineering student: cloud, cybersecurity, DevOps and AI.",
   keywords: ["Amira Ferchichi","Cloud Security","DevSecOps","Cybersecurity","ENIT"],
   openGraph: {
-    title: "Amira Ferchichi: Cloud Security & DevSecOps",
+    title: "Amira Ferchichi: Telecommunications Engineer, Cloud, Cybersecurity, AI",
     description:
       "Amira Ferchichi, telecommunications engineering student: cloud, cybersecurity, DevOps and AI.",
     type: "website",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Amira Ferchichi: Cloud Security & DevSecOps",
+    title: "Amira Ferchichi: Telecommunications Engineer, Cloud, Cybersecurity, AI",
     description:
       "Cloud, cybersecurity, DevOps and AI engineering projects by Amira Ferchichi.",
     // twitter:image is injected automatically by app/twitter-image.jpeg

@@ -328,30 +328,51 @@ function LaptopScene({
     photoTex.colorSpace = THREE.SRGBColorSpace;
     const paint = (img?: HTMLImageElement) => {
       const W = BOOT_W, H = BOOT_H;
+      const css = getComputedStyle(document.body).getPropertyValue("--font-jakarta") ||
+        getComputedStyle(document.documentElement).getPropertyValue("--font-jakarta");
+      const font = (weight: number, size: number) => `${weight} ${size}px ${css || "sans-serif"}, sans-serif`;
       pc.fillStyle = "#05060a";
       pc.fillRect(0, 0, W, H);
-      const glow = pc.createRadialGradient(W * 0.68, H * 0.45, 0, W * 0.68, H * 0.45, H * 0.6);
-      glow.addColorStop(0, "rgba(46,230,214,0.45)");
-      glow.addColorStop(0.55, "rgba(139,92,246,0.25)");
-      glow.addColorStop(1, "rgba(5,6,10,0)");
-      pc.fillStyle = glow;
-      pc.fillRect(0, 0, W, H);
+      const halo = (x: number, y: number, r: number, rgb: string, a: number) => {
+        const g = pc.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${rgb},${a})`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        pc.fillStyle = g;
+        pc.fillRect(0, 0, W, H);
+      };
+      halo(W * 0.72, H * 0.34, H * 0.62, "139,92,246", 0.55);
+      halo(W * 0.86, H * 0.8, H * 0.55, "46,230,214", 0.35);
+      pc.strokeStyle = "rgba(46,230,214,0.55)";
+      pc.lineWidth = 4;
+      pc.beginPath();
+      pc.arc(W * 0.72, H * 0.4, H * 0.33, 0, Math.PI * 2);
+      pc.stroke();
       if (img) {
-        const ih = H * 0.92, iw = (ih * img.width) / img.height;
-        pc.drawImage(img, W * 0.68 - iw / 2, H - ih, iw, ih);
+        // Head-to-arms crop, so the face reads on a small screen
+        const rows = img.height * 0.66, ih = H * 0.95, iw = (ih * img.width) / rows;
+        pc.imageSmoothingQuality = "high";
+        pc.drawImage(img, 0, 0, img.width, rows, W * 0.72 - iw * 0.52, H - ih, iw, ih);
       }
-      pc.fillStyle = "#e8ecf5";
-      pc.font = `700 ${H * 0.11}px sans-serif`;
-      pc.fillText("Amira", W * 0.09, H * 0.43);
-      pc.fillText("Ferchichi", W * 0.09, H * 0.55);
+      const fade = pc.createLinearGradient(0, H * 0.78, 0, H);
+      fade.addColorStop(0, "rgba(5,6,10,0)");
+      fade.addColorStop(1, "#05060a");
+      pc.fillStyle = fade;
+      pc.fillRect(0, H * 0.78, W, H * 0.22);
       pc.fillStyle = "#2ee6d6";
-      pc.font = `${H * 0.038}px sans-serif`;
-      pc.fillText("Cloud Security and DevSecOps", W * 0.09, H * 0.65);
+      pc.font = font(600, H * 0.034);
+      pc.fillText("TELECOMMUNICATIONS ENGINEER", W * 0.07, H * 0.33);
+      pc.fillStyle = "#ffffff";
+      pc.font = font(800, H * 0.135);
+      pc.fillText("Amira", W * 0.066, H * 0.48);
+      pc.fillText("Ferchichi", W * 0.066, H * 0.62);
+      pc.fillStyle = "#c5cbe0";
+      pc.font = font(500, H * 0.042);
+      pc.fillText("Cloud  ·  Cybersecurity  ·  AI", W * 0.07, H * 0.72);
       photoTex.needsUpdate = true;
     };
     paint();
     const img = new Image();
-    img.onload = () => paint(img);
+    img.onload = () => document.fonts.ready.then(() => paint(img));
     img.src = "/assets/amira.png";
     const uniforms: BootUniforms = {
       uPhoto: { value: photoTex },

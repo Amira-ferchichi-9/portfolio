@@ -550,6 +550,9 @@ export default function HeroSection({
                   </span>
                 </div>
               </h1>
+              <p style={{ margin: "16px 0 0", color: "#2ee6d6", fontFamily: "var(--font-jakarta), sans-serif", fontSize: "clamp(15px, 1.5vw, 22px)", fontWeight: 600 }}>
+                Telecommunications Engineer · Cloud · Cybersecurity · AI
+              </p>
 
               <div ref={subContentRef} className="hero-sub-content">
                 <h2 className="hero-tagline">Building secure, intelligent &amp; scalable systems.</h2>

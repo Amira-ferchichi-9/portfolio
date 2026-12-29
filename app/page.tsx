@@ -533,7 +533,7 @@ export default function Home() {
               travelTo(0, event.detail === 0);
             }}
           >
-            <span className="bracket">&#123;</span>J
+            <span className="bracket">&#123;</span>AF
             <span className="bracket">&#125;</span>
           </a>
 

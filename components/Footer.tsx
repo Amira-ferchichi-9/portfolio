@@ -72,7 +72,7 @@ export default function Footer() {
     <footer className="site-footer" id="footer">
       <div className="footer-row">
         <button type="button" className="footer-logo" onClick={backToTop} aria-label="Back to top">
-          <span className="bracket">&#123;</span>J<span className="bracket">&#125;</span>
+          <span className="bracket">&#123;</span>AF<span className="bracket">&#125;</span>
         </button>
 
         <span className="footer-status">
