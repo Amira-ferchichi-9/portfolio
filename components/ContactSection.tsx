@@ -224,7 +224,9 @@ export default function ContactSection({ animate = true }: ContactSectionProps) 
             }}
           >
             <a
-              href="mailto:amira.ferchichi@etudiant-enit.utm.tn"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=amira.ferchichi@etudiant-enit.utm.tn"
+              target="_blank"
+              rel="noopener noreferrer"
               className="contact-link"
               id="contact-email-btn"
             >

@@ -23,10 +23,14 @@ export const PROJECTS = [
    }
   ],
   "images": [
-   "/assets/sdwan/arch.png"
+   "/assets/sdwan/topology.png",
+   "/assets/sdwan/status.png",
+   "/assets/sdwan/traffic.png"
   ],
   "imageAlts": [
-   "Intelligent SD-WAN architecture diagram"
+   "SD-WAN topology in EVE-NG",
+   "Grafana tunnel status, active path, latency and jitter",
+   "Grafana packet loss and throughput"
   ],
   "metric": "3 anomaly detection levels"
  },
@@ -55,10 +59,22 @@ export const PROJECTS = [
    }
   ],
   "images": [
-   "/assets/threatintel/arch.png"
+   "/assets/threatintel/dashboard.png",
+   "/assets/threatintel/pipeline.png",
+   "/assets/threatintel/activity.png",
+   "/assets/threatintel/fusion.png",
+   "/assets/threatintel/auth.png",
+   "/assets/threatintel/url.png",
+   "/assets/threatintel/nlp.png"
   ],
   "imageAlts": [
-   "ThreatIntel architecture diagram"
+   "ThreatIntel dashboard",
+   "Multi-agent architecture",
+   "Recent email verdicts",
+   "Score fusion simulator",
+   "Authentication agent scoring",
+   "URL agent scoring",
+   "NLP agent scoring"
   ],
   "metric": "Validated on 4 test scenarios · cached verdicts from 2.3 s to 15 ms"
  },
@@ -87,16 +103,16 @@ export const PROJECTS = [
    }
   ],
   "images": [
-   "/assets/hids/topology.png",
+   "/assets/hids/design.png",
+   "/assets/hids/zones.png",
    "/assets/hids/pfsense.png",
-   "/assets/hids/ping.png",
-   "/assets/hids/arch.png"
+   "/assets/hids/ping.png"
   ],
   "imageAlts": [
-   "Target multi-site GNS3 architecture (design, not fully deployed)",
+   "Target HIDS/NIDS architecture (design)",
+   "Network zones and security design",
    "pfSense interface assignment",
-   "ICMP test from pfSense",
-   "Simplified detection flow"
+   "ICMP test from pfSense"
   ],
   "metric": "3 of 3 ICMP replies on the tested external path"
  }

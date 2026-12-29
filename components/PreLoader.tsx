@@ -111,16 +111,13 @@ const FRAGMENT = /* glsl */ `
   uniform float uBurnProgress;  // 0→1 GSAP exit tween — radial burn mask
   uniform vec2  uResolution;
 
-  /* ── liquid obsidian field palette ── */
-  const vec3 OBSIDIAN = vec3(0.051, 0.043, 0.035); // #05060a — --surface-0 linear
-  const vec3 GUNMETAL = vec3(0.086, 0.075, 0.063); // #0a0d16 — --surface-1 linear
-  const vec3 SHEEN    = vec3(0.941, 0.910, 0.824); // faint cream specular glint
-
-  /* ── hot-rim ramp — lifted verbatim from BurnTransition.tsx ── */
-  const vec3 WHITE_HOT = vec3(0.980, 0.961, 0.933); // #e8ecf5 white-hot edge
-  const vec3 ORANGE    = vec3(0.788, 0.659, 0.322); // #2ee6d6 antique gold mid
-  const vec3 CHAMPAGNE = vec3(0.220, 0.157, 0.063); // #38280F cooling char-gold
-  const vec3 CHAR      = vec3(0.035, 0.027, 0.020); // deep warm char
+  const vec3 OBSIDIAN  = vec3(0.020, 0.024, 0.039);
+  const vec3 GUNMETAL  = vec3(0.039, 0.051, 0.086);
+  const vec3 WHITE_HOT = vec3(0.910, 0.925, 0.961);
+  const vec3 ORANGE    = vec3(0.180, 0.902, 0.839); // teal
+  const vec3 CHAMPAGNE = vec3(0.545, 0.361, 0.965); // violet
+  const vec3 CHAR      = vec3(0.102, 0.071, 0.251);
+  
 
   /* ── 2D value-noise → fbm — lifted verbatim from BurnTransition.tsx ── */
   float hash(vec2 p) {
