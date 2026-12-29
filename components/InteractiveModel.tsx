@@ -184,6 +184,8 @@ interface BootUniforms {
   uBootHeader: { value: number };
   uBootDots: { value: number };
   uBootAngle: { value: number };
+  uPhoto: { value: THREE.Texture };
+  uPhotoMix: { value: number };
 }
 
 /* Blends in sRGB, as the 2D canvas did, so the fades keep the same curve. */
@@ -193,6 +195,7 @@ const BOOT_FRAGMENT = /* glsl */ `
     vec3 boot = vec3(13.0, 11.0, 9.0) / 255.0;
     vec3 header = sRGBTransferOETF(texture2D(emissiveMap, vEmissiveMapUv)).rgb;
     boot = mix(boot, header, uBootHeader);
+    boot = mix(boot, sRGBTransferOETF(texture2D(uPhoto, vEmissiveMapUv)).rgb, uPhotoMix);
 
     vec2 fromCentre = (vEmissiveMapUv - 0.5) * vec2(${BOOT_W}.0, ${BOOT_H}.0);
     float edge = fwidth(fromCentre.x) * 0.75;
@@ -217,7 +220,7 @@ function installBootShader(material: THREE.Material, uniforms: BootUniforms) {
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
-        "#include <common>\nuniform float uBootHeader;\nuniform float uBootDots;\nuniform float uBootAngle;",
+        "#include <common>\nuniform float uBootHeader;\nuniform float uBootDots;\nuniform float uBootAngle;\nuniform sampler2D uPhoto;\nuniform float uPhotoMix;",
       )
       .replace("#include <emissivemap_fragment>", BOOT_FRAGMENT);
   };
@@ -241,6 +244,11 @@ function updateBootUniforms(
   // Phase 2: header fade-in (BOOT_P2 to BOOT_P3)
   const t = Math.max(0, Math.min(1, (progress - BOOT_P2) / (BOOT_P3 - BOOT_P2)));
   uniforms.uBootHeader.value = t * t * (3 - 2 * t);
+
+  // Welcome photo replaces the spinner, then gives way to the Projects header
+  uniforms.uBootDots.value = 0;
+  uniforms.uPhotoMix.value =
+    Math.max(0, Math.min(1, dp / 0.25)) * (1 - uniforms.uBootHeader.value);
 }
 
 /* ─────────────────────────────────────────────────────────────────────
@@ -311,7 +319,43 @@ function LaptopScene({
     tex.colorSpace  = THREE.SRGBColorSpace;
     // The header fades in while the screen is still small, so it needs mips.
     tex.anisotropy  = 4;
+    const photo = document.createElement("canvas");
+    photo.width = BOOT_W;
+    photo.height = BOOT_H;
+    const pc = photo.getContext("2d")!;
+    const photoTex = new THREE.CanvasTexture(photo);
+    photoTex.flipY = false;
+    photoTex.colorSpace = THREE.SRGBColorSpace;
+    const paint = (img?: HTMLImageElement) => {
+      const W = BOOT_W, H = BOOT_H;
+      pc.fillStyle = "#05060a";
+      pc.fillRect(0, 0, W, H);
+      const glow = pc.createRadialGradient(W * 0.68, H * 0.45, 0, W * 0.68, H * 0.45, H * 0.6);
+      glow.addColorStop(0, "rgba(46,230,214,0.45)");
+      glow.addColorStop(0.55, "rgba(139,92,246,0.25)");
+      glow.addColorStop(1, "rgba(5,6,10,0)");
+      pc.fillStyle = glow;
+      pc.fillRect(0, 0, W, H);
+      if (img) {
+        const ih = H * 0.92, iw = (ih * img.width) / img.height;
+        pc.drawImage(img, W * 0.68 - iw / 2, H - ih, iw, ih);
+      }
+      pc.fillStyle = "#e8ecf5";
+      pc.font = `700 ${H * 0.11}px sans-serif`;
+      pc.fillText("Amira", W * 0.09, H * 0.43);
+      pc.fillText("Ferchichi", W * 0.09, H * 0.55);
+      pc.fillStyle = "#2ee6d6";
+      pc.font = `${H * 0.038}px sans-serif`;
+      pc.fillText("Cloud Security and DevSecOps", W * 0.09, H * 0.65);
+      photoTex.needsUpdate = true;
+    };
+    paint();
+    const img = new Image();
+    img.onload = () => paint(img);
+    img.src = "/assets/amira.png";
     const uniforms: BootUniforms = {
+      uPhoto: { value: photoTex },
+      uPhotoMix: { value: 0 },
       uBootHeader: { value: 0 },
       uBootDots: { value: 0 },
       uBootAngle: { value: 0 },
